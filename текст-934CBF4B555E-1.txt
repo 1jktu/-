@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <title>Інтернет-магазин</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1 id="title">Інтернет-магазин</h1>
+  <div class="lang">
+    <button onclick="setLang('uk')">UA</button>
+    <button onclick="setLang('ru')">RU</button>
+  </div>
+</header>
+
+<main class="products" id="products"></main>
+
+<aside class="cart">
+  <h2 id="cartTitle">Кошик</h2>
+  <ul id="cartList"></ul>
+</aside>
+
+<script src="script.js"></script>
+</body>
+</html>

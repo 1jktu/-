@@ -1,0 +1,53 @@
+const products = [
+  { id: 1, name: { uk: "Навушники", ru: "Наушники" }, price: 1200 },
+  { id: 2, name: { uk: "Клавіатура", ru: "Клавиатура" }, price: 2400 },
+  { id: 3, name: { uk: "Миша", ru: "Мышь" }, price: 900 },
+];
+
+let cart = [];
+let lang = "uk";
+
+function renderProducts() {
+  const container = document.getElementById("products");
+  container.innerHTML = "";
+
+  products.forEach(p => {
+    const div = document.createElement("div");
+    div.className = "product";
+    div.innerHTML = `
+      <h3>${p.name[lang]}</h3>
+      <p>${p.price} ₴</p>
+      <button onclick="addToCart(${p.id})">
+        ${lang === "uk" ? "До кошика" : "В корзину"}
+      </button>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function addToCart(id) {
+  cart.push(products.find(p => p.id === id));
+  renderCart();
+}
+
+function renderCart() {
+  const list = document.getElementById("cartList");
+  list.innerHTML = "";
+  cart.forEach(item => {
+    const li = document.createElement("li");
+    li.textContent = item.name[lang] + " — " + item.price + " ₴";
+    list.appendChild(li);
+  });
+}
+
+function setLang(l) {
+  lang = l;
+  document.getElementById("title").textContent =
+    l === "uk" ? "Інтернет-магазин" : "Интернет-магазин";
+  document.getElementById("cartTitle").textContent =
+    l === "uk" ? "Кошик" : "Корзина";
+  renderProducts();
+  renderCart();
+}
+
+renderProducts();
